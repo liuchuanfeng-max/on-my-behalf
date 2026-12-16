@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>代我 · On My Behalf</title>
+<style>
+:root{--blue:#203de1;--paper:#f5f4ee;--ink:#161616;--line:#babbb6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 Arial,"PingFang SC","Microsoft YaHei",sans-serif}
+button,a{color:inherit;font:inherit;cursor:pointer;text-underline-offset:5px}
+button{border:0;background:none;padding:0}
+button:hover,a:hover{color:var(--blue)}
+button:focus-visible,a:focus-visible{outline:3px solid #eb791f;outline-offset:4px}
+header,footer,.row,.brand,nav,.next{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header,footer{margin:0 4vw;height:76px;font-size:14px}
+header{border-bottom:1px solid}
+footer{border-top:1px solid;min-height:60px;height:auto;color:#494946;font-size:12px}
+.brand{font-weight:600;gap:13px}
+.mark{width:43px;height:28px;position:relative}
+.mark:before,.mark:after{content:'';position:absolute;border:2px solid var(--blue);width:25px;height:25px;border-radius:50%;left:0}
+.mark:after{left:13px;background:repeating-linear-gradient(90deg,transparent 0 2px,var(--blue) 2px 3px)}
+nav{gap:3vw}
+.mono,small{font:12px/1.4 'Courier New',monospace;letter-spacing:.065em}
+.blue{color:var(--blue)}
+main{margin:0 4vw;min-height:calc(100svh - 136px);position:relative;display:grid;align-items:center}
+.hero,.chapter{display:grid;align-items:center;grid-template-columns:42% 58%;width:100%}
+.hero{min-height:inherit}
+h1,h2,h3,p{margin:0;font-weight:400}
+h1{font:600 clamp(130px,min(16.3vw,28vh),310px)/1.08 "Songti SC","STSong","Noto Serif CJK SC",serif;letter-spacing:-.09em;margin:.095em 0 .06em -.057em}
+.eng{font:italic clamp(30px,4.2vw,84px)/1.1 "Times New Roman",serif;letter-spacing:-.046em}
+.intro{font-size:clamp(18px,1.6vw,32px);line-height:1.55;margin:5vh 0 4vh;letter-spacing:.02em}
+.next{background:var(--ink);color:white;font-size:16px;border-radius:60px;padding:13px 24px;gap:54px;width:fit-content}
+.next:hover{background:var(--blue);color:#fff}
+.next span{font:26px/1 Arial}
+figure{position:relative;margin:0;height:calc(100svh - 205px);min-height:460px}
+canvas{width:100%;height:100%;display:block;touch-action:pan-y}
+figcaption{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;color:var(--blue);font-size:12px;pointer-events:none}
+.chapter{grid-template-columns:48% 46%;gap:6%;padding:42px 0}
+.chapter figure{border:1px solid var(--line);height:clamp(450px,65vh,800px)}
+.chapter figcaption{padding:16px}
+h2{font-size:clamp(44px,5vw,92px);line-height:1.22;letter-spacing:-.05em;margin:16px 0 26px;font-family:"Songti SC","STSong",serif;font-weight:600}
+h3{font-size:21px;line-height:1.5}
+.desc{font-size:16px;line-height:1.85;margin:18px 0 12px}
+.artist{color:#53534f;font-size:14px;margin-top:3px}
+aside{border-top:1px solid var(--line);margin-top:24px;padding-top:20px}
+aside h3{margin:10px 0 18px}
+.choices{display:flex;gap:8px}
+.choices button,.secondary{border:1px solid var(--ink);border-radius:40px;padding:10px 16px;font-size:15px}
+.choices button{flex:1;padding:12px 4px}
+.choices button:hover,.chosen,.secondary:hover{background:var(--blue);color:white;border-color:var(--blue)}
+dialog{width:min(590px,92vw);background:var(--paper);padding:34px;border:1px solid;max-height:90svh}
+dialog::backdrop{background:#1118}
+dialog p{margin:18px 0;line-height:1.9}
+.end{width:min(800px,100%);margin:45px auto}
+.answer{width:100%;border-top:1px solid var(--line);padding:20px 0;text-align:left;display:grid;grid-template-columns:48px 1fr auto;align-items:center;gap:12px}
+.end .row{justify-content:start;flex-wrap:wrap;margin-top:24px}
+.end .desc{margin-bottom:24px}
+main>section{animation:appear .45s ease-out}
+@keyframes appear{from{opacity:0;transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media(max-width:800px){
+header,footer,main{margin:0 5vw}
+header{height:60px;font-size:12px}
+.brand{gap:6px}.mark{transform:scale(.8);transform-origin:left;width:36px}
+nav{gap:15px}.wide{display:none}
+footer{min-height:48px;font-size:11px}
+main{min-height:calc(100svh - 108px)}
+.hero,.chapter{display:flex;flex-direction:column;align-items:stretch;gap:22px;padding:26px 0}
+.hero{justify-content:center}
+.hero article{display:contents}
+.hero figure{order:3;height:clamp(250px,41svh,490px);min-height:0}
+.hero .intro{order:4;margin:0}
+.hero .next{order:5;width:100%}
+.hero .titles{display:flex;align-items:flex-end;gap:5vw}
+h1{font-size:24vw;margin:0 0 0 -.06em}.eng{font-size:7vw;margin-bottom:.25em}
+.mono,small{font-size:10px}
+.chapter figure{height:30svh;min-height:220px}
+h2{margin:8px 0 14px;font-size:40px}
+h3{font-size:18px}
+.desc{font-size:15px;margin:12px 0}
+.choices button{font-size:14px}
+.answer{grid-template-columns:25px 1fr 15px;font-size:15px}
+dialog{padding:22px}
+}
+</style>
+<header><button class="brand" onclick="go(0)"><span class="mark"></span>后人类与未来伦理</button><span class="wide mono">HUMAN &nbsp; / &nbsp; AI &nbsp; &nbsp; 2026</span><nav><button onclick="info.showModal()">策展前言</button><button onclick="menu.showModal()">目录 ☰</button></nav></header>
+<main id="stage" tabindex="-1"></main>
+<footer><span id="progress" class="mono"></span><span id="foot"></span></footer>
+<dialog id="info"><div class="row"><small class="blue">ON MY BEHALF</small><button onclick="info.close()">关闭 ×</button></div><h2>谁能说「我」？</h2>
+<p>一张纸上，两支笔同时在画。你认得自己的笔迹，却说不准哪一道出自你的手。如果换成一首歌、一句承诺，认错的代价会怎样变化？</p>
+<p>《代我》把三件作品按本人能否介入现场来排列。画家坐在机械臂旁边，歌手把声线交给陌生人，最后，屏幕里的人已经无法纠正自己的数字化身。</p>
+<p>我们主张，模仿得再像，也不能据此推定一个人已经同意。人的边界可以伸到机器里，也应当允许人随时把它收回来。等到本人再也无法收回，留下来的人要为哪些话负责？</p>
+<p class="artist">每件作品后都有一道虚构的情境题。选择仅保留在当前页面，不调用摄像头、麦克风或 AI 服务。图形为本展原创示意，作品记录请见各页的原始资料。</p></dialog>
+<dialog id="menu"><div class="row"><small>INDEX</small><button onclick="menu.close()">关闭 ×</button></div><h2>展览目录</h2><div id="links"></div></dialog>
+<script>
+const works=[
+{title:'代我落笔',en:'GESTURE',name:'MEMORY',sub:'Drawing Operations Unit: Generation 2',artist:'Sougwen Chung',year:'2017',medium:'人机协作绘画',url:'https://sougwen.com/work/memory-drawing-operations',text:'愫君把二十年来的画稿交给神经网络学习。演出时，机械臂从这些旧笔迹里生出新的线条，艺术家就在旁边落笔。过去的手势回到桌上，成了今天可以回应、也可以打断的搭档。',q:'AI 学会了你的笔迹。对一幅还没画完的画，你愿意让它参与到哪一步？',opts:['我走后也能画','我在场才行','只由我画'],res:['我允许 AI 在我离开后续画。','只有我在场时，AI 才能和我一起画。','这一幅只由我落笔，不让 AI 续画。']},
+{title:'代我开口',en:'VOICE',name:'Holly+',sub:'',artist:'Holly Herndon',year:'2021',medium:'数字声音乐器',url:'https://auction.holly.plus/about',text:'在 Holly+ 的早期版本中，使用者上传一段音乐，就能听见它被转换成 Holly 的歌声。她还邀请社群投票，决定哪些衍生作品能进入项目拍卖。听众认出了歌手的声线，可选择歌词和旋律的另有其人。',q:'有人用你的合成声线唱了一首你从未听过的歌。标明是 AI 演唱后，可以公开发行吗？',opts:['标明即可','须我同意','不许发行'],res:['标明合成后，别人可以发布用我声线唱的歌。','用我声线唱的歌，须经我试听同意才能发布。','即使标明合成，我也不允许发行。']},
+{title:'代我留下',en:'PRESENCE',name:'n≠1',sub:'Conversational Digital Avatars',artist:'Chantal Pisarzowski',year:'2023 起',medium:'交互式虚拟现实',url:'https://www.chantalpisarzowski.com/projects/n-1',text:'项目起于创作者为已故父亲制作的数字化身。后来，她在公开展览中让观众向已故活动家 Helga Goetze 的化身提问。一个人生前没有遇到的问题，如今也会得到回答。谁能分辨哪些话有据可查，哪些只是模型的推测？',q:'假如多年后，亲人问你的数字化身「你为我骄傲吗」，你希望它怎样回答？',opts:['标明后生成','只引我原话','让它沉默'],res:['我允许数字化身生成新的回答，并标明来源。','我只允许它引用我生前留下的原话。','在我离世后，请让它沉默。']}]
+let page=0,ans=[null,null,null],draw=()=>{}
+const labels=['序厅',...works.map(w=>w.title),'我的边界']
+const num=i=>String(i).padStart(2,'0')
+links.innerHTML=labels.map((l,i)=>`<button class="answer" onclick="menu.close();go(${i})"><small>${num(i)}</small>${l}<span>↗</span></button>`).join('')
+const art=tag=>`<figure><canvas aria-label="原创生成图形，移动指针可改变形态"></canvas><figcaption><span class="mono">${tag}</span><span>滑动探索 ↔</span></figcaption></figure>`
+function go(i){
+page=i
+progress.textContent=['00  /  PROLOGUE','01  /  GESTURE','02  /  VOICE','03  /  PRESENCE','04  /  EPILOGUE'][i]
+foot.innerHTML=i?'<button onclick="go(page-1)">← 上一页</button>':'线上群展　·　3 件作品'
+if(!i)stage.innerHTML=`<section class="hero"><article><div class="mono blue">ONLINE EXHIBITION &nbsp; / &nbsp; NO. 01</div><div class="titles"><h1>代我</h1><div class="eng">On My Behalf</div></div><p class="intro">当 AI 越来越像我，<br>它能替我走到哪一步？</p><button class="next" onclick="go(1)">进入展览 <span>→</span></button></article>${art('FIG. 00 &nbsp; / &nbsp; HUMAN + AI')}</section>`
+else if(i<4){
+const w=works[i-1]
+stage.innerHTML=`<section class="chapter">${art('FIG. '+num(i)+' &nbsp; / &nbsp; '+w.en)}<article><small class="blue">${num(i)} / 03　　${w.en}</small><h2>${w.title}</h2><h3>${w.name} ${w.sub?'<br><span class="artist">'+w.sub+'</span>':''}</h3><p class="artist">${w.artist}　·　${w.year}　·　${w.medium}</p><p class="desc">${w.text}</p><a href="${w.url}" target="_blank" rel="noopener" class="blue artist">查看项目原始资料 ↗</a> ${i===2?'<a class="blue artist" href="https://www.thefader.com/2021/07/14/holly-herndon-holly-plus" target="_blank" rel="noopener">　声音工具介绍 ↗</a>':''}<aside><small class="blue">假如是你　/　${num(i)}</small><h3>${w.q}</h3><div class="choices">${w.opts.map((o,n)=>`<button class="${ans[i-1]===n?'chosen':''}" onclick="choose(${n})">${o}</button>`).join('')}</div></aside></article></section>`
+}else{
+let pending=ans.indexOf(null),done=pending<0
+stage.innerHTML=`<section class="end"><small class="blue">ON MY BEHALF　/　${ans.filter(x=>x!==null).length} OF 3</small><h2>我的边界</h2><p class="desc">${done?reflection():'还有些问题没有回答。点选任意一行，回到那件作品。'}</p>${works.map((w,j)=>`<button class="answer" onclick="go(${j+1})"><small class="blue">${num(j+1)}</small><span>${w.res[ans[j]]||w.title+'　·　尚未选择'}</span>↗</button>`).join('')}<div class="row"><button class="next" onclick="${done?'save()':'go('+(pending+1)+')'}">${done?'保存边界卡':'继续观看'} <span>${done?'↓':'→'}</span></button><button class="secondary" onclick="ans.fill(null);go(0)">清空重来</button></div></section>`
+}
+window.scrollTo(0,0);stage.focus({preventScroll:true});stage.style.outline='none';mount()
+}
+function choose(n){ans[page-1]=n;go(page+1)}
+function reflection(){
+let [a,b,c]=ans
+if(c===0)return a+b?'你在生前给机器设了条件，却给身后的化身留下更多自由。如果亲人把合成的回答当成你的遗愿，谁来纠正？':'你愿意让机器把你的痕迹带到更远的地方。听到回答的人，是否也有选择不听的自由？'
+if(c===1)return '你把界线画在了「引用」与「生成」之间。可如果一句旧话被放进全新的对话，谁来保证它仍是你的意思？'
+if(a===2&&b===2)return '你在三个场景里都选择了停下。回到第一张画桌，如果机械臂只在你落笔时回应，你愿意把它当作搭档吗？'
+return '你给生前的合作留了余地，也为身后的自己保留了沉默。让你改变决定的，是机器做了什么，还是你已经无法叫停它？'
+}
+function save(){
+const c=document.createElement('canvas');c.width=1200;c.height=1500;const g=c.getContext('2d')
+g.fillStyle='#f5f4ee';g.fillRect(0,0,1200,1500)
+function line(t,y,size,col='#171717'){g.fillStyle=col;g.font=size+'px "PingFang SC",sans-serif';g.fillText(t,80,y,1040)}
+line('代我    /    ON MY BEHALF',120,36,'#203de1');line('我的边界',320,114)
+works.forEach((w,j)=>{line(num(j+1)+'    '+w.title,500+j*240,34,'#203de1');line(w.res[ans[j]],585+j*240,46)})
+line('当 AI 越来越像我，它能替我走到哪一步？',1340,38);line('后人类与未来伦理     /     观展记录     /     仅为假设情境',1420,28)
+let a=document.createElement('a');a.download='代我-我的边界.png';a.href=c.toDataURL();a.click()
+}
+</script>
+<script>
+function mount(){
+const c=document.querySelector('canvas');draw=()=>{};if(!c)return
+let p=.54,raf=0
+const g=c.getContext('2d'),{sin,cos,PI,abs,pow}=Math,tau=2*PI
+draw=()=>{
+const W=c.clientWidth,H=c.clientHeight,d=Math.min(devicePixelRatio,2)
+c.width=W*d;c.height=H*d
+g.scale(d,d);g.translate(W/2,H/2-15)
+let k=Math.min(W/670,(H-42)/(page?495:690))
+g.scale(k,k);g.strokeStyle=g.fillStyle='#203de1'
+let seed=241;function rand(){seed=seed*16807%2147483647;return seed/2147483647}
+function stroke(n,fn,w){g.beginPath();for(let j=0;j<=n;j++){let [x,y]=fn(j/n);j?g.lineTo(x,y):g.moveTo(x,y)}g.lineWidth=w;g.stroke()}
+if(page===0){
+// Build a whorl, then resample its right half on a coarser square grid.
+g.rotate(.34)
+let pix=new Set()
+for(let i=0;i<46;i++){
+let r=(i+1)/46
+g.beginPath();let pen=false
+for(let j=0;j<=900;j++){
+let t=tau*j/900,dx=cos(t),dy=sin(t)
+let x=236*r*dx*(1+.09*dy)+21*sin(r*4+dy*2)*r-40*(1-r)
+let y=314*r*dy+48*(1-r)+22*sin(x/55+r*3)*r
+x+=13*sin(y/53+2*r)+2*sin(t*8+r*9)*r
+y+=4*cos(9*t+3*r)*r
+let v=(x-((p-.5)*395+18*sin(y/42)))/180
+if(v<0){
+if(pen)g.lineTo(x,y);else g.moveTo(x,y);pen=true
+}else{
+pen=false
+let s=v>.58?10:6,xx=Math.round(x/s)*s,yy=Math.round(y/s)*s
+let id=xx+','+yy
+if(!pix.has(id)){
+pix.add(id)
+if(rand()>.06+.28*v){
+let m=s*(.38+.58*rand()),f=pow(v,3)*60
+g.fillRect(xx+f*rand(),yy+f*(rand()-.5),m,m)
+}
+}
+}
+}
+g.lineWidth=3.35+.55*sin(i);g.stroke()
+}
+}else if(page===1){
+for(let n=0;n<2;n++){
+g.strokeStyle=n?'#203de1':'#191918';g.globalAlpha=.74
+for(let j=0;j<30;j++)stroke(480,u=>{let t=tau*u,f=j*.013;return [225*sin(2*t+f+n*p)+50*cos(7*t+f),150*cos(3*t+f+n*p)+48*sin(5*t+j*.02)]},1.55)
+}
+}else if(page===2){
+for(let j=0;j<105;j++){let t=j/105;stroke(550,u=>[600*u-300,(t-.5)*60+182*sin(21*u+5*t)*sin(PI*u)**2*cos(9*u+p*7+2*t)],1.3)}
+}else{
+for(let j=0;j<82;j++){
+let v=j/81,offset=(v>.5?1:-1)*p*53
+stroke(200,u=>{let a=(u-.5)*PI;return [offset+(v-.5)*360*cos(a)+70*sin(a*3+p*3)*sin(v*PI)+26*cos(a*8)*sin(PI*v),212*sin(a)]},1.9)
+}
+}
+}
+c.onpointermove=e=>{p=Math.min(1,Math.max(0,(e.clientX-c.getBoundingClientRect().left)/c.clientWidth));if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw()})}
+draw()
+}
+window.onresize=()=>draw()
+go(0)
+</script>
+</html>
